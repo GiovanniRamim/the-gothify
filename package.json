@@ -19,7 +19,7 @@
     "@angular/router": "^21.2.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "viberato-music-catalog": "file:../viberato/dist/viberato-music-catalog/viberato-music-catalog-0.1.0.tgz"
+    "viberato-ui": "file:../viberato/dist/viberato-ui/viberato-ui-0.1.0.tgz"
   },
   "devDependencies": {
     "@angular/build": "^21.2.29",

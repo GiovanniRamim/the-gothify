@@ -33,7 +33,7 @@ import {
   ViberatoSongsRecordService,
   ViberatoYoutubeFrameComponent,
   ViberatoYoutubeService,
-} from 'viberato-music-catalog';
+} from 'viberato-ui';
 import { PixelBackground } from './pixel-background';
 import { HeaderEmbers } from './header-embers';
 
