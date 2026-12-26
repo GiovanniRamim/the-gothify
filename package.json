@@ -27,6 +27,7 @@
     "jsdom": "^29.1.1",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
+    "viberato-music-catalog": "file:../viberato/dist/viberato-music-catalog/viberato-music-catalog-0.1.0.tgz",
     "vitest": "^4.1.12"
   }
 }

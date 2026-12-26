@@ -8,6 +8,10 @@
   --accent: #ff3838;
   --accent-dark: #5545ca;
   --danger: #bb4242;
+  --b-accent: var(--accent-dark);
+  --b-text: var(--ink);
+  --b-muted: var(--muted);
+  --b-border: var(--border);
   font-family:
     Inter,
     ui-sans-serif,

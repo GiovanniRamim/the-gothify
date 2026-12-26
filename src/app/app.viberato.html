@@ -1,0 +1,159 @@
+<div class="app-shell">
+  <header class="topbar">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">⛧</span>
+      <span>🦇 The Gothify 🦇</span>
+    </span>
+    <a href="https://github.com/GiovanniRamim/brio-song-catalog" target="_blank" rel="noopener noreferrer">
+      Powered by Brio
+    </a>
+  </header>
+
+  <main>
+    <section class="player" aria-label="Music player">
+      <viberato-music-player
+        class="controls"
+        [song]="playback.currentSong()"
+        [state]="playback.state()"
+        [repeat]="playback.repeat()"
+        [loading]="playback.loading()"
+        [currentTime]="playback.currentTime()"
+        [duration]="playback.duration()"
+        [volume]="playback.volume()"
+        (seek)="playback.seekTo($event)"
+        (volumeChange)="playback.setVolume($event)"
+      />
+      <viberato-youtube-frame class="video" (hostReady)="youtube.attach($event)" />
+    </section>
+
+    @if (youtube.error(); as error) {
+      <p role="alert">{{ error }}</p>
+    }
+
+    <nav class="b-row b-gap b-wrap b-pad" aria-label="Catalog sections">
+      @for (item of sections; track item) {
+        <viberato-button [pressed]="section() === item" (click)="section.set(item)">{{ item }}</viberato-button>
+      }
+      <viberato-button [pressed]="playback.repeatQueue()" (click)="playback.repeatQueue.set(!playback.repeatQueue())">
+        Repeat queue
+      </viberato-button>
+      <viberato-button [pressed]="playback.repeatPlaylist()" (click)="playback.repeatPlaylist.set(!playback.repeatPlaylist())">
+        Repeat playlist
+      </viberato-button>
+    </nav>
+
+    <viberato-panel class="content">
+      @switch (section()) {
+        @case ('Repository') {
+          <div class="b-row b-gap b-wrap">
+            <input
+              #search
+              type="search"
+              class="b-grow"
+              aria-label="Search songs"
+              placeholder="Search title, artist, or album"
+              [value]="query()"
+              (input)="query.set(search.value)"
+              [viberatoSearchForSong]="query()"
+            />
+            <select #picker aria-label="Add to playlist" (change)="selectedId.set(picker.value)">
+              <option value="" [selected]="!selected()">Choose playlist</option>
+              @for (playlist of playlists.playlists(); track playlist.id) {
+                <option [value]="playlist.id" [selected]="playlist.id === selectedId()">{{ playlist.name }}</option>
+              }
+            </select>
+          </div>
+          @if (catalog.loading()) {
+            <viberato-loader />
+          }
+          @if (catalog.error(); as error) {
+            <p role="alert">{{ error }}</p>
+          }
+          <ng-template #actions let-song>
+            <viberato-button [small]="true" [viberatoPlaySong]="song" [label]="'Play ' + song.title">Play</viberato-button>
+            <viberato-button [small]="true" [viberatoAddSongToQueue]="song" [label]="'Queue ' + song.title">Queue</viberato-button>
+            @if (selected(); as playlist) {
+              <viberato-button [small]="true" [viberatoAddSongOnPlaylist]="{ playlistId: playlist.id, song }">
+                + {{ playlist.name }}
+              </viberato-button>
+            }
+          </ng-template>
+          <viberato-generic-table
+            [rows]="catalog.results()"
+            [columns]="columns"
+            [rowTemplate]="actions"
+            rowTemplateLabel="Actions"
+            emptyMessage="No songs found."
+          />
+        }
+
+        @case ('Queue') {
+          <viberato-button (click)="queue.clear()">Clear queue</viberato-button>
+          <ol>
+            @for (entry of queue.entries(); track entry.entryId) {
+              <li>
+                {{ entry.song.title }}
+                <viberato-button [small]="true" (click)="playback.play(entry.song, { type: 'queue', entryId: entry.entryId })">Play</viberato-button>
+                <viberato-button [small]="true" [viberatoRemoveFromQueue]="entry.entryId">Remove</viberato-button>
+              </li>
+            } @empty {
+              <li class="b-muted">Your queue is empty.</li>
+            }
+          </ol>
+        }
+
+        @case ('Playlists') {
+          <div class="b-row b-gap b-wrap">
+            <input #newName aria-label="New playlist name" placeholder="Name your playlist" maxlength="60" [value]="name()" (input)="name.set(newName.value)" />
+            <viberato-button [viberatoCreatePlaylist]="name()" (click)="name.set('')">Create playlist</viberato-button>
+          </div>
+          <div class="b-row b-gap b-wrap b-pad">
+            @for (playlist of playlists.playlists(); track playlist.id) {
+              <viberato-button [pressed]="selectedId() === playlist.id" (click)="selectedId.set(playlist.id); confirmId.set('')">
+                {{ playlist.name }} ({{ playlist.songs.length }})
+              </viberato-button>
+            } @empty {
+              <span class="b-muted">No playlists yet.</span>
+            }
+          </div>
+          @if (selected(); as playlist) {
+            <div class="b-row b-gap b-wrap">
+              <input #rename aria-label="Playlist name" maxlength="60" [value]="playlist.name" />
+              <viberato-button [small]="true" (click)="playlists.rename(playlist.id, rename.value)">Rename</viberato-button>
+              <viberato-button [small]="true" (click)="confirmId.set(playlist.id)">Delete</viberato-button>
+              @if (confirmId() === playlist.id) {
+                <viberato-button [small]="true" [viberatoDeletePlaylist]="playlist.id">Confirm delete</viberato-button>
+              }
+            </div>
+            <ol>
+              @for (song of playlist.songs; track song.id) {
+                <li>
+                  {{ song.title }}
+                  <viberato-button [small]="true" (click)="playback.play(song, { type: 'playlist', playlistId: playlist.id })">Play</viberato-button>
+                  <viberato-button [small]="true" [viberatoRemoveSongFromPlaylist]="{ playlistId: playlist.id, song }">Remove</viberato-button>
+                </li>
+              } @empty {
+                <li class="b-muted">Add songs from the repository.</li>
+              }
+            </ol>
+          }
+        }
+
+        @case ('History') {
+          <viberato-button (click)="history.purgeHistory()">Clear history</viberato-button>
+          <ol reversed class="history">
+            @for (record of history.records(); track record.recordId) {
+              <li>
+                {{ record.song.title }} <span class="b-muted">{{ record.playedAt | date: 'medium' }}</span>
+                <viberato-button [small]="true" [viberatoPlaySong]="record.song">Play</viberato-button>
+                <viberato-button [small]="true" (click)="history.removeSong(record.recordId)">Remove</viberato-button>
+              </li>
+            } @empty {
+              <li class="b-muted">No listening history yet.</li>
+            }
+          </ol>
+        }
+      }
+    </viberato-panel>
+  </main>
+</div>

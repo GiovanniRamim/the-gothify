@@ -1,0 +1,7 @@
+:host { display: block; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-space); margin-top: 1rem; }
+.controls { flex: 1 1 24rem; }
+.video { flex: 0 1 22rem; }
+.content { max-height: 55vh; }
+/* Records are stored oldest first; show the newest on top. */
+.history { display: flex; flex-direction: column-reverse; }
