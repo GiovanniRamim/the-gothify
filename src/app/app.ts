@@ -11,7 +11,17 @@ import {
   ViberatoDeletePlaylistDirective,
   ViberatoGenericTableComponent,
   ViberatoLoaderComponent,
-  ViberatoMusicPlayerComponent,
+  ViberatoSongTitleComponent,
+  ViberatoSongSubtitleComponent,
+  ViberatoSongProgressBarComponent,
+  ViberatoVolumeBarComponent,
+  ViberatoPauseSongDirective,
+  ViberatoStopSongDirective,
+  ViberatoNextSongDirective,
+  ViberatoPreviousSongDirective,
+  ViberatoShuffleSongDirective,
+  ViberatoRepeatSongOnceDirective,
+  ViberatoRepeatSongAlwaysDirective,
   ViberatoPanelComponent,
   ViberatoPlaybackService,
   ViberatoPlaylistService,
@@ -24,6 +34,8 @@ import {
   ViberatoYoutubeFrameComponent,
   ViberatoYoutubeService,
 } from 'viberato-music-catalog';
+import { PixelBackground } from './pixel-background';
+import { HeaderEmbers } from './header-embers';
 
 type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
 
@@ -31,6 +43,8 @@ type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
   selector: 'app-root',
   imports: [
     DatePipe,
+    PixelBackground,
+    HeaderEmbers,
     ViberatoAddSongOnPlaylistDirective,
     ViberatoAddSongToQueueDirective,
     ViberatoButtonComponent,
@@ -38,7 +52,17 @@ type Section = 'Repository' | 'Queue' | 'Playlists' | 'History';
     ViberatoDeletePlaylistDirective,
     ViberatoGenericTableComponent,
     ViberatoLoaderComponent,
-    ViberatoMusicPlayerComponent,
+    ViberatoSongTitleComponent,
+    ViberatoSongSubtitleComponent,
+    ViberatoSongProgressBarComponent,
+    ViberatoVolumeBarComponent,
+    ViberatoPauseSongDirective,
+    ViberatoStopSongDirective,
+    ViberatoNextSongDirective,
+    ViberatoPreviousSongDirective,
+    ViberatoShuffleSongDirective,
+    ViberatoRepeatSongOnceDirective,
+    ViberatoRepeatSongAlwaysDirective,
     ViberatoPanelComponent,
     ViberatoPlaySongDirective,
     ViberatoRemoveFromQueueDirective,
@@ -71,6 +95,19 @@ export class App {
     { label: 'Artist', value: (song) => song.artist },
     { label: 'Album', value: (song) => song.album || '—' },
   ];
+
+  /** Random size, position and timing of each background bubble. */
+  readonly bubbles = Array.from({ length: 128 }, () =>
+    [
+      `--size:${1 + Math.random() * 3}rem`,
+      `--distance:${10 + Math.random() * 12}rem`,
+      `--position:${-5 + Math.random() * 110}%`,
+      `--time:${2 + Math.random() * 2}s`,
+      `--delay:${-(2 + Math.random() * 2)}s`,
+    ].join(';'),
+  );
+
+  readonly showVolume = signal(false);
 
   constructor() {
     this.catalog.load();

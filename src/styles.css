@@ -6,7 +6,7 @@
   --surface: #fff;
   --canvas: #f5f6fa;
   --accent: #ff3838;
-  --accent-dark: #5545ca;
+  --accent-dark: #d92d2d;
   --danger: #bb4242;
   --b-accent: var(--accent-dark);
   --b-text: var(--ink);
@@ -49,7 +49,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgb(109 92 232 / 35%);
+  outline: 3px solid rgb(255 56 56 / 60%);
   outline-offset: 2px;
 }
 button:disabled {
@@ -681,3 +681,73 @@ td code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gooey bubble background */
+:root { color-scheme: dark; --ink: #f5f6fa; --muted: #a7adbd; --border: #3a3f4d; --b-bg: #15161c; }
+body { background: #000; overflow-x: hidden; }
+.bubbles { --bubble-color: var(--accent); position: fixed; inset: 0 0 auto; height: 1rem; z-index: -1; pointer-events: none; background: var(--bubble-color); }
+.bubble {
+  position: absolute;
+  left: var(--position);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 100%;
+  background: var(--bubble-color);
+  transform: translate(-50%, -100%);
+  animation: bubble-size var(--time) ease-in var(--delay) infinite, bubble-move var(--time) ease-in var(--delay) infinite;
+}
+.blob-filter { position: fixed; top: 100vh; width: 0; height: 0; }
+@keyframes bubble-size { 0%, 75% { width: var(--size); height: var(--size); } 100% { width: 0; height: 0; } }
+@keyframes bubble-move { from { top: -4rem; } to { top: var(--distance); } }
+
+/* Red table and highlights */
+.b-table th { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.b-table td { color: var(--ink); border-bottom-color: rgb(255 56 56 / 35%); }
+.b-table tbody tr:hover { background: rgb(255 56 56 / 18%); }
+.b-table tbody tr.currentSong, .currentSong { background: var(--b-accent); color: var(--accent-font-color); }
+.b-table tr.currentSong td { color: inherit; }
+.b-table tr.currentSong td { padding-block: 1.6rem; font-size: 1.15rem; font-weight: 600; }
+::selection { background: var(--b-accent); color: #fff; }
+input, select { accent-color: var(--accent); }
+
+/* Player: black bubbles rise on red, only while a song is playing */
+.player { position: relative; isolation: isolate; overflow: hidden; padding: 1.5rem 1rem; border-radius: 1rem; background: var(--accent-dark); --muted: #fff; --b-muted: #fff; --b-border: #000; }
+.player .bubbles { --bubble-color: #000; position: absolute; inset: auto 0 0; }
+.player .bubble { transform: translate(-50%, 100%); animation-name: bubble-size, player-bubble-move; animation-play-state: paused; }
+.player.playing .bubble { animation-play-state: running; }
+.player .b-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid #000; border-radius: 50%; background: #000; color: #fff; }
+.player .b-btn svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+.player .b-btn[aria-pressed='true'] { outline: 2px solid #fff; }
+.player .play .b-btn { width: 4.5rem; height: 4.5rem; background: var(--accent); color: #000; }
+.player .play .b-btn svg { width: 2.2rem; height: 2.2rem; }
+
+/* Sliders with a cross as the thumb */
+.player input[type='range'] { appearance: none; height: 2rem; background: linear-gradient(#000, #000) center / calc(100% - 4px) 4px no-repeat, linear-gradient(#ff3838, #ff3838) center / 100% 8px no-repeat; cursor: pointer; }
+.player input[type='range']::-webkit-slider-thumb { appearance: none; width: 1.25rem; height: 1.75rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='white' stroke='%23ff3838' stroke-width='2' d='M8 1h4v7h7v4h-7v15H8V12H1V8h7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.player input[type='range']::-moz-range-thumb { width: 1.25rem; height: 1.75rem; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='white' stroke='%23ff3838' stroke-width='2' d='M8 1h4v7h7v4h-7v15H8V12H1V8h7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Scrollbar: a bar with a cross on top and an inverted cross at the bottom */
+::-webkit-scrollbar { width: 18px; height: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #d92d2d; }
+::-webkit-scrollbar-thumb:vertical {
+  min-height: 72px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath fill='white' d='M7 1h4v6h6v4h-6v12H7V11H1V7h6z'/%3E%3C/svg%3E") top center / 18px 24px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath fill='white' d='M7 1h4v12h6v4h-6v6H7v-6H1v-4h6z'/%3E%3C/svg%3E") bottom center / 18px 24px no-repeat,
+    linear-gradient(#d92d2d, #d92d2d) center / 4px 100% no-repeat;
+}
+/* Browsers without these selectors (Firefox) only get the colors. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-color: #d92d2d #000; } }
+@keyframes player-bubble-move { from { bottom: -4rem; } to { bottom: calc(var(--distance) * 0.5); } }
+
+/* Hide the "Volume" text visually; screen readers still read it. */
+.player viberato-volume-bar label { font-size: 0; gap: 0; }
+.player viberato-volume-bar input { width: 9rem; }
+
+/* Header font and canvas */
+@font-face { font-family: 'Scratched Car Paint'; src: url('/assets/fonts/ScratchedCarPaint-Kd57.ttf') format('truetype'); font-display: swap; }
+.topbar { position: relative; isolation: isolate; font-family: 'Scratched Car Paint', sans-serif; }
+.topbar .brand { font-size: 2rem; font-weight: 400; letter-spacing: 0.03em; }
+.topbar { height: auto; justify-content: center; padding-block: 0.5rem; }
+.topbar .title { position: relative; margin: 0; padding: 2rem 3rem; font-size: clamp(2.5rem, 9vw, 6rem); font-weight: 400; line-height: 1.2; text-align: center; white-space: nowrap; }
