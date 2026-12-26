@@ -725,6 +725,8 @@ input, select { accent-color: var(--accent); }
 .player input[type='range'] { appearance: none; height: 2rem; background: linear-gradient(#000, #000) center / calc(100% - 4px) 4px no-repeat, linear-gradient(#ff3838, #ff3838) center / 100% 8px no-repeat; cursor: pointer; }
 .player input[type='range']::-webkit-slider-thumb { appearance: none; width: 1.25rem; height: 1.75rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='white' stroke='%23ff3838' stroke-width='2' d='M8 1h4v7h7v4h-7v15H8V12H1V8h7z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .player input[type='range']::-moz-range-thumb { width: 1.25rem; height: 1.75rem; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath fill='white' stroke='%23ff3838' stroke-width='2' d='M8 1h4v7h7v4h-7v15H8V12H1V8h7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+viberato-song-progress-bar input[type='range']::-webkit-slider-thumb,
+viberato-song-progress-bar input[type='range']::-moz-range-thumb { transform: rotate(180deg); }
 
 /* Scrollbar: a bar with a cross on top and an inverted cross at the bottom */
 ::-webkit-scrollbar { width: 18px; height: 10px; }
