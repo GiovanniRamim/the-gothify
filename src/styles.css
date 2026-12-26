@@ -746,7 +746,7 @@ input, select { accent-color: var(--accent); }
 .player viberato-volume-bar input { width: 9rem; }
 
 /* Header font and canvas */
-@font-face { font-family: 'Scratched Car Paint'; src: url('https://github.com/GiovanniRamim/the-gothify/blob/main/public/assets/fonts/ScratchedCarPaint-Kd57.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Scratched Car Paint'; src: url('../public/assets/fonts/ScratchedCarPaint-Kd57.ttf') format('truetype'); font-display: swap; }
 .topbar { position: relative; isolation: isolate; font-family: 'Scratched Car Paint', sans-serif; }
 .topbar .brand { font-size: 2rem; font-weight: 400; letter-spacing: 0.03em; }
 .topbar { height: auto; justify-content: center; padding-block: 0.5rem; }
